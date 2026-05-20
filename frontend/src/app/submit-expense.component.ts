@@ -40,7 +40,7 @@ import { SubmitExpenseRequest } from './api.types';
 })
 export class SubmitExpenseComponent {
   message = '';
-
+  private readonly key = crypto.randomUUID();
   form = this.fb.group({
     title: ['', [Validators.required, Validators.minLength(2)]],
     amount: [0, [Validators.required, Validators.min(0.01)]],
@@ -59,7 +59,7 @@ export class SubmitExpenseComponent {
     this.message = 'Submitting...';
 
     let dto : SubmitExpenseRequest = this.form.getRawValue();  
-    this.api.submit(dto).subscribe({
+    this.api.submit(dto, this.key).subscribe({
       next: (x) => {
         this.message = `Created expense #${x.id} (${x.title})`;
       },

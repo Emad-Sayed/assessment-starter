@@ -1,12 +1,14 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private _isAuthenticated$ = new BehaviorSubject<boolean | null>(null);
   readonly isAuthenticated$ = this._isAuthenticated$.asObservable();
+  private readonly apiBaseUrl = 'https://localhost:7137';
 
-  constructor() {
+  constructor(private http: HttpClient) {
     this.checkSession();
   }
 
@@ -17,11 +19,14 @@ export class AuthService {
     }, 300);
   }
 
-  login(token: string): void {
+  login(username: string, password: string): Observable<string> {
+    return this.http.post<string>(`${this.apiBaseUrl}/auth`, { username, password });
+  }
+
+  setToken(token: string): void {
     localStorage.setItem('auth_token', token);
     this._isAuthenticated$.next(true);
   }
-
   logout(): void {
     localStorage.removeItem('auth_token');
     this._isAuthenticated$.next(false);

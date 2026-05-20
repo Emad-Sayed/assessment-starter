@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'login',
@@ -18,20 +19,22 @@ import { Router } from '@angular/router';
 export class LoginComponent {
   private fb = inject(FormBuilder);
   private router = inject(Router);
+  private auth = inject(AuthService);
   loginForm = this.fb.group({
     username: [''],
     password: ['']
   });
   login(): void {
     const { username, password } = this.loginForm.value;
-    // Implement login logic here, e.g., call an authentication service
-    console.log('Logging in with', username, password);
-    if(username === 'admin' && password === 'password') {
-      localStorage.setItem('authToken', 'dummy-token');
-      this.router.navigate(['/requests']);
-    } else {
-      alert('Invalid credentials');
+    // if username not equal admin and password admin alert
+    if (username !== 'admin' || password !== 'admin') {
+      alert('Invalid username or password');
+      return;
     }
+    this.auth.login(username, password).subscribe(data=>{
+      this.auth.setToken(data);
+      this.router.navigate(['/submit']);
+    });
 
   }
 }

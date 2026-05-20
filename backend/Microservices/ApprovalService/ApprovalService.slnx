@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/API/">
+    <Project Path="API/ApprovalService/ApprovalService.csproj" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="Domain/Domain/Domain.csproj" Id="0521748c-2852-4064-b91f-b56713ead146" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Infrastructure/Infrastructure/Infrastructure.csproj" Id="a3fc9ad8-c731-48d9-aa4d-2bf20f56bbed" />
+  </Folder>
+  <Project Path="Application/Application/Application.csproj" Id="8d2bed2a-7e40-419a-a25f-5c42ec5d5f95" />
+</Solution>

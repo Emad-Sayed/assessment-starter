@@ -15,9 +15,10 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader();
     });
 });
+var connection = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    options.UseInMemoryDatabase("DemoAppDb");
+    options.UseSqlite(connection);
 });
 
 var app = builder.Build();
