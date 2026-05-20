@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ExpenseApiService } from './expense-api.service';
+import { SubmitExpenseRequest } from './api.types';
 
 @Component({
   standalone: true,
@@ -57,7 +58,8 @@ export class SubmitExpenseComponent {
 
     this.message = 'Submitting...';
 
-    this.api.submit(this.form.getRawValue()).subscribe({
+    let dto : SubmitExpenseRequest = this.form.getRawValue();  
+    this.api.submit(dto).subscribe({
       next: (x) => {
         this.message = `Created expense #${x.id} (${x.title})`;
       },

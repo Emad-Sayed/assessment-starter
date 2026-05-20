@@ -12,8 +12,8 @@ export interface Expense {
 }
 
 export interface SubmitExpenseRequest {
-  title: string;
-  amount: number;
-  currency: string;
-  submittedBy: string;
+  title: string | null;
+  amount: number | null;
+  currency: string | null;
+  submittedBy: string | null;
 }

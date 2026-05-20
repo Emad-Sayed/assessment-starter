@@ -16,8 +16,9 @@ public class AppDbContext : DbContext
             .IsUnique(false);
 
         modelBuilder.Entity<Expense>()
-            .Property(p=>p.RowVersion)
-            .IsRowVersion();
+            .Property(p => p.RowVersion)
+            .IsRowVersion()
+            .HasDefaultValue(new byte[0]);
 
     }
 }

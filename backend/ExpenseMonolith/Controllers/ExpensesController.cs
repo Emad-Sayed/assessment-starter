@@ -36,19 +36,20 @@ public class ExpensesController : ControllerBase
         if (string.IsNullOrWhiteSpace(req.Title)) return BadRequest("Title is required");
         if (req.Amount <= 0) return BadRequest("Amount must be > 0");
 
-        if (string.IsNullOrWhiteSpace(req.Key))
+        //get key from header idempotency-key 
+        var key = Request.Headers["idempotency-key"].FirstOrDefault();
+        if (string.IsNullOrWhiteSpace(key))
         {
-            return BadRequest("Key is required");
+            return BadRequest("Idempotency key is required");
         }
 
-        var key = req.Key;
 
         var existingExpense = await _db.Expenses.FirstOrDefaultAsync(e => e.Key == key);
         if (existingExpense is not null) return Conflict(new { message = "Expense with the same key already exists" });
 
         var expense = new Expense
         {
-            Key = req.Key,
+            Key = key,
             Title = req.Title.Trim(),
             Amount = req.Amount,
             Currency = string.IsNullOrWhiteSpace(req.Currency) ? "AED" : req.Currency.Trim().ToUpperInvariant(),
