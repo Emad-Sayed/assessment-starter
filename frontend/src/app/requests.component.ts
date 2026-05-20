@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { ExpenseApiService } from './expense-api.service';
 import { Expense } from './api.types';
 import { CommonModule } from '@angular/common';
-import { BehaviorSubject } from 'rxjs';
 
 @Component({
   standalone: true,

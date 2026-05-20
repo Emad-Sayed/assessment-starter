@@ -12,6 +12,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
       <a routerLink="/">Home</a>
       <a routerLink="/submit">Submit Expense</a>
       <a routerLink="/requests">Requests</a>
+      <a routerLink="/logout">Logout</a>
     </div>
     <router-outlet />
   </div>
